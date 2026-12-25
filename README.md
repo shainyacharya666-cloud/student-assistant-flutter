@@ -1,36 +1,60 @@
 # AI Student Assistant
 
-Flutter app for students with Firebase Authentication and an AI study assistant.
+A responsive Flutter study chat with Firebase Authentication and per-student
+Firestore chat history. Appearance, favorite answers, and text size are saved
+locally on the device.
 
 ## Firebase setup
 
-Enable **Email/Password** in Firebase Console under **Authentication > Sign-in
-method**. The app signs in and creates accounts with Firebase Authentication;
-passwords are never saved in Cloud Firestore.
+1. Enable **Email/Password** under **Authentication > Sign-in method**.
+2. Create a Cloud Firestore database.
+3. Publish the rules in [`firestore.rules`](firestore.rules) in Firebase
+   Console or deploy them with the Firebase CLI. The rules limit each signed-in
+   student to their own chat documents and messages.
+4. Use the Firebase options in `lib/firebase_config.dart` for web and the
+   generated Android configuration. Replace them when using a different
+   Firebase project.
 
-The web client uses the Firebase options in `lib/firebase_config.dart`. Android
-uses the Firebase configuration generated for this app. When using another
-Firebase project, replace these values with that project's configuration.
+Passwords are handled only by Firebase Authentication and are never written to
+Firestore.
 
-## Run
+## AI streaming endpoint
 
-From this directory, run:
+The app streams responses from an OpenAI-compatible
+`/v1/chat/completions` endpoint. Configure the complete endpoint URL and model
+when running the app:
+
+```sh
+flutter run --dart-define=AI_API_URL=https://your-ai-proxy.example/v1/chat/completions --dart-define=AI_MODEL=your-model
+```
+
+For local testing only, an API key can be supplied with
+`--dart-define=AI_API_KEY=...`. Do not ship a private provider key in a mobile
+or web client; put it behind an authenticated server-side proxy. Without
+`AI_API_URL`, the app displays a configuration error and still allows chat
+history and other offline UI features.
+
+The request includes the selected subject, study mode, and recent conversation
+context. The endpoint must return Server-Sent Events containing
+OpenAI-compatible `choices[0].delta.content` chunks.
+
+## Run and test
+
+From this directory:
 
 ```sh
 flutter pub get
 flutter run
+flutter test
 ```
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Firebase account creation, sign-in, and sign-out with readable errors.
+- Light/dark themes, per-device favorite answers, and adjustable message text.
+- Confirmed conversation clearing, copyable answers, timestamps, and suggested
+  questions.
+- Streaming responses with request progress, retry/edit controls, subject and
+  study-mode selection, and current-chat search.
+- Responsive chat and history layouts, with signed-in Firestore history
+  restored in message order after restarting the app.

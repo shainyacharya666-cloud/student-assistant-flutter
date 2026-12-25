@@ -4,9 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import '../services/auth_service.dart';
 
 class AuthScreen extends StatefulWidget {
-  const AuthScreen({super.key, required this.authService});
+  const AuthScreen({
+    super.key,
+    required this.authService,
+    this.isDarkTheme = true,
+    this.onToggleTheme,
+  });
 
   final AuthService authService;
+  final bool isDarkTheme;
+  final VoidCallback? onToggleTheme;
 
   @override
   State<AuthScreen> createState() => _AuthScreenState();
@@ -95,7 +102,23 @@ class _AuthScreenState extends State<AuthScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Icon(Icons.school_rounded, size: 52),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Icon(Icons.school_rounded, size: 52),
+                        IconButton(
+                          tooltip: widget.isDarkTheme
+                              ? 'Switch to light theme'
+                              : 'Switch to dark theme',
+                          onPressed: widget.onToggleTheme,
+                          icon: Icon(
+                            widget.isDarkTheme
+                                ? Icons.light_mode_outlined
+                                : Icons.dark_mode_outlined,
+                          ),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 12),
                     Text(
                       'AI Student Assistant',
