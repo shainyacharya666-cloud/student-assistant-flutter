@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "268941578684",
+    "project_id": "ai-student-assistant-d4e1f",
+    "storage_bucket": "ai-student-assistant-d4e1f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:268941578684:android:51d5e6382f228ad0891bb9",
+        "android_client_info": {
+          "package_name": "ai_student.assistant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcfPxwRecDvW2rLajehNqyiIzIvMGsBN4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
